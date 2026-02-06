@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HRM System</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        h2 {
+            color: #34495e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid #444;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #eaeaea;
+        }
+        .box {
+            border: 1px solid #aaa;
+            padding: 15px;
+            margin-bottom: 25px;
+            width: 70%;
+        }
+        button {
+            padding: 6px 14px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Human Resource Management System</h1>
+
+<!-- ================= ADD EMPLOYEE ================= -->
+<div class="box">
+    <h2>Add New Employee</h2>
+    <form method="POST" action="/hrm/add_employee">
+        <label>Employee ID:</label>
+        <input type="number" name="emp_id" required>
+        &nbsp;&nbsp;
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        &nbsp;&nbsp;
+
+        <label>Department:</label>
+        <input type="text" name="department" required>
+        &nbsp;&nbsp;
+
+        <label>Role:</label>
+        <input type="text" name="role" required>
+        &nbsp;&nbsp;
+
+        <label>Base Salary:</label>
+        <input type="number" name="salary" required>
+
+        <br><br>
+        <button type="submit">Add Employee</button>
+    </form>
+</div>
+
+<!-- ================= MARK ATTENDANCE ================= -->
+<div class="box">
+    <h2>Mark Attendance</h2>
+    <form method="POST" action="/hrm/attendance">
+        <label>Employee ID:</label>
+        <input type="number" name="emp_id" required>
+        &nbsp;&nbsp;
+
+        <label>Date:</label>
+        <input type="date" name="date" required>
+        &nbsp;&nbsp;
+
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Mark Attendance</button>
+    </form>
+</div>
+
+<!-- ================= EMPLOYEE LIST ================= -->
+<h2>Employee List</h2>
+<table>
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Role</th>
+        <th>Base Salary</th>
+    </tr>
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp["Employee_ID"] }}</td>
+        <td>{{ emp["Name"] }}</td>
+        <td>{{ emp["Department"] }}</td>
+        <td>{{ emp["Role"] }}</td>
+        <td>{{ emp["Base_Salary"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- ================= ATTENDANCE SUMMARY ================= -->
+<h2>Attendance Summary</h2>
+<table>
+    <tr>
+        <th>Employee ID</th>
+        <th>Total Present Days</th>
+    </tr>
+    {% for row in attendance %}
+    <tr>
+        <td>{{ row["Employee_ID"] }}</td>
+        <td>{{ row["Present_Days"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- ================= PAYROLL ================= -->
+<h2>Payroll Summary</h2>
+<table>
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Payable Salary</th>
+    </tr>
+    {% for pay in payroll %}
+    <tr>
+        <td>{{ pay["Employee_ID"] }}</td>
+        <td>{{ pay["Name"] }}</td>
+        <td>{{ pay["Salary"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">
+    <button>Back to Main Dashboard</button>
+</a>
+
+<h2>Performance Evaluation</h2>
+
+<div class="box">
+    <h2>Performance Evaluation</h2>
+    <form method="POST" action="/hrm/performance">
+        <label>Employee ID:</label>
+        <input type="number" name="emp_id" required>
+
+        <label>Month:</label>
+        <input type="month" name="month" required>
+
+        <label>Rating:</label>
+        <select name="rating" required>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Poor</option>
+        </select>
+
+        <button type="submit">Submit Rating</button>
+    </form>
+</div>
+
+<h2>Performance Summary</h2>
+<table>
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Month</th>
+        <th>Rating</th>
+    </tr>
+    {% for p in performance %}
+    <tr>
+        <td>{{ p["Employee_ID"] }}</td>
+        <td>{{ p["Name"] }}</td>
+        <td>{{ p["Month"] }}</td>
+        <td>{{ p["Rating"] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+<h2>Recruit New Employee</h2>
+
+<div class="box">
+    <h2>Recruit New Employee</h2>
+    <form method="POST" action="/hrm/recruit">
+        <label>Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Department:</label>
+        <input type="text" name="department" required>
+
+        <label>Role:</label>
+        <select name="role" required>
+            <option value="Staff">Staff</option>
+            <option value="Manager">Manager</option>
+            <option value="HR">HR</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <label>Base Salary:</label>
+        <input type="number" name="salary" required>
+
+        <button type="submit">Add Employee</button>
+    </form>
+</div>
+
+</body>
+</html>
+
