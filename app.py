@@ -241,18 +241,6 @@ def export_dss():
     
 
 
-    # ---------------- RENDER ----------------
-    return render_template(
-        "hrm.html",
-        employees=emp.to_dict(orient="records"),
-        attendance=summary.to_dict(orient="records"),
-        payroll=payroll,
-        performance=performance
-    )
-
-
-
-
 @app.route("/hrm/attendance", methods=["POST"])
 def mark_attendance():
     emp_id = int(request.form["emp_id"])
@@ -291,11 +279,25 @@ def hrm():
     except:
         summary = []
 
+    # 🔥 ADD THIS BLOCK
+    try:
+        perf = pd.read_excel("performance.xlsx")
+        perf = pd.merge(
+            perf,
+            emp[["Employee_ID", "Name"]],
+            on="Employee_ID",
+            how="left"
+        )
+        performance_data = perf.to_dict(orient="records")
+    except:
+        performance_data = []
+
     return render_template(
         "hrm.html",
         employees=emp.to_dict(orient="records"),
         attendance=summary.to_dict(orient="records") if len(summary) else [],
-        payroll=payroll
+        payroll=payroll,
+        performance=performance_data   # 🔥 ADD THIS
     )
 
 
